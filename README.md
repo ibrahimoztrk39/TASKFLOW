@@ -2,28 +2,37 @@
 
 ## 1. Proje Hakkında
 
-TASKFLOW, Node.js ve Express.js kullanılarak geliştirilmiş RESTful bir API projesidir. Görevlerin oluşturulmasını, listelenmesini, güncellenmesini, silinmesini, çalışanlara atanmasını ve durumlarının takip edilmesini sağlar.
+TASKFLOW, Node.js ve Express.js kullanılarak geliştirilmiş RESTful bir API projesidir. Proje, bir yazılım şirketindeki ekip görevlerinin oluşturulmasını, çalışanlara atanmasını, güncellenmesini, silinmesini ve durumlarının takip edilmesini sağlar.
 
-Proje kapsamında görev verileri JavaScript dizisi (array) kullanılarak bellekte tutulmaktadır.
+Sistem kapsamında görevler; başlık, açıklama, sorumlu kişi, öncelik ve durum bilgileriyle yönetilmektedir.
 
-## 2. Özellikler
+## 2. Projenin Özellikleri
+
+### Temel Özellikler (Zorunlu)
 
 - Yeni görev oluşturma
 - Tüm görevleri listeleme
 - ID üzerinden belirli bir görevi görüntüleme
 - Mevcut görevleri güncelleme
 - Görev silme
-- Görevleri durum, öncelik ve sorumlu kişiye göre filtreleme
-- Sayfalama (pagination)
-- Gelen görev verilerini doğrulama
-- HTTP isteklerini özel middleware kullanarak kayıt altına alma
+- HTTP isteklerini Logger Middleware ile kayıt altına alma
+
+### Ek Özellikler (İsteğe Bağlı)
+
+- Görevleri durumlarına göre filtreleme
+- Görevleri önceliklerine göre filtreleme
+- Görevleri sorumlu kişiye göre filtreleme
+- Birden fazla filtreyi birlikte kullanma
+- Sayfalama (Pagination)
+- Görev oluşturma sırasında veri doğrulama (Validation Middleware)
 
 ## 3. Kullanılan Teknolojiler
 
-- Node.js
-- Express.js
-- JavaScript
-- Postman (API testleri)
+- **Node.js:** Backend çalışma ortamı
+- **Express.js:** REST API geliştirme framework'ü
+- **JavaScript:** Backend programlama dili
+- **Postman:** API endpoint'lerini test etmek için kullanılan araç
+- **Git & GitHub:** Versiyon kontrolü ve proje paylaşımı
 
 ## 4. Proje Dosya Yapısı
 
@@ -58,39 +67,60 @@ TASKFLOW/
 
 ## 5. Kurulum ve Çalıştırma
 
-Bilgisayarınızda Node.js kurulu olmalıdır.
+### Gereksinimler
 
-Proje klasöründe terminali açarak gerekli bağımlılıkları yükleyin:
+- Node.js
+- npm
+
+### 1. Projeyi GitHub'dan İndirme
+
+Terminal üzerinden aşağıdaki komutları çalıştırın:
+
+```bash
+git clone https://github.com/ibrahimoztrk39/TASKFLOW.git
+```
+
+Proje klasörüne girin:
+
+```bash
+cd TASKFLOW
+```
+
+### 2. Gerekli Bağımlılıkları Yükleme
 
 ```bash
 npm install
 ```
 
-Sunucuyu başlatmak için:
+### 3. Sunucuyu Başlatma
 
 ```bash
 node server.js
 ```
 
-API aşağıdaki adres üzerinden çalışır:
+Sunucu başarıyla başlatıldığında aşağıdaki adres üzerinden API'ye erişilebilir:
 
-`http://localhost:3000`
+```text
+http://localhost:3000
+```
 
 ## 6. API Endpoint'leri
 
-Temel URL: `http://localhost:3000/api/tasks`
+Temel API adresi:
+
+`http://localhost:3000/api/tasks`
 
 | HTTP Metodu | Endpoint | Açıklama |
 |---|---|---|
-| GET | `/` | Tüm görevleri listeler |
-| POST | `/` | Yeni görev oluşturur |
-| GET | `/:id` | ID üzerinden belirli bir görevi getirir |
-| PUT | `/:id` | Mevcut görevi günceller |
-| DELETE | `/:id` | Belirli bir görevi siler |
+| GET | `/api/tasks` | Tüm görevleri listeler |
+| POST | `/api/tasks` | Yeni görev oluşturur |
+| GET | `/api/tasks/:id` | ID üzerinden belirli bir görevi getirir |
+| PUT | `/api/tasks/:id` | Mevcut görevi günceller |
+| DELETE | `/api/tasks/:id` | Belirli bir görevi siler |
 
 ## 7. Görev Veri Yapısı
 
-Her görev aşağıdaki alanlardan oluşur:
+Her görev aşağıdaki alanlardan oluşmaktadır:
 
 ```json
 {
@@ -104,40 +134,57 @@ Her görev aşağıdaki alanlardan oluşur:
 ```
 
 **Öncelik değerleri:**
+
 - `low` – Düşük
 - `medium` – Orta
 - `high` – Yüksek
 
 **Görev durumları:**
+
 - `pending` – Beklemede
 - `in_progress` – Devam ediyor
 - `completed` – Tamamlandı
 
 ## 8. Filtreleme ve Sayfalama
 
-Görevler URL parametreleri kullanılarak filtrelenebilir.
+TASKFLOW, görevleri farklı kriterlere göre filtreleme ve sayfalama özelliklerini desteklemektedir.
 
 **Duruma göre filtreleme:**
 
-`GET /api/tasks?status=pending`
+```text
+GET /api/tasks?status=pending
+```
 
 **Önceliğe göre filtreleme:**
 
-`GET /api/tasks?priority=high`
+```text
+GET /api/tasks?priority=high
+```
 
 **Sorumlu kişiye göre filtreleme:**
 
-`GET /api/tasks?assignee=Ibrahim`
+```text
+GET /api/tasks?assignee=Ibrahim
+```
 
 **Birden fazla filtreyi birlikte kullanma:**
 
-`GET /api/tasks?status=pending&priority=high`
+```text
+GET /api/tasks?status=pending&priority=high
+```
 
 **Sayfalama:**
 
-`GET /api/tasks?page=1&limit=2`
+```text
+GET /api/tasks?page=1&limit=2
+```
 
-Sayfalama yanıtı toplam görev sayısını, mevcut sayfayı, toplam sayfa sayısını ve ilgili sayfadaki görevleri içerir.
+Sayfalama yanıtı aşağıdaki bilgileri içerir:
+
+- Toplam görev sayısı (`totalTasks`)
+- Mevcut sayfa (`currentPage`)
+- Toplam sayfa sayısı (`totalPages`)
+- İlgili sayfadaki görevler (`tasks`)
 
 ## 9. Middleware Yapısı
 
@@ -147,15 +194,23 @@ Logger middleware, API'ye gelen HTTP isteklerinin metodunu, endpoint bilgisini v
 
 ### Validation Middleware
 
-Validation middleware, yeni görev oluşturulurken `title`, `assignee` ve `priority` alanlarının girilip girilmediğini kontrol eder.
+Validation middleware, yeni görev oluşturulurken gerekli alanların kontrol edilmesini sağlar.
 
-Ayrıca öncelik değerinin geçerli olup olmadığını doğrular. Geçersiz isteklerde `400 Bad Request` yanıtı döndürülür.
+Kontrol edilen alanlar:
+
+- `title`
+- `assignee`
+- `priority`
+
+Ayrıca öncelik değerinin `low`, `medium` veya `high` seçeneklerinden biri olup olmadığı kontrol edilir.
+
+Eksik veya geçersiz veri gönderildiğinde API, `400 Bad Request` durum koduyla açıklayıcı bir hata mesajı döndürür.
 
 ## 10. Veri Depolama
 
-TASKFLOW, görev verilerini JavaScript dizisi kullanarak bellekte saklamaktadır.
+TASKFLOW, görev verilerini JavaScript dizisi (array) kullanarak bellekte saklamaktadır.
 
-Bu nedenle sunucu yeniden başlatıldığında oluşturulan veya güncellenen görev verileri sıfırlanır. Verilerin kalıcı olarak saklanması için ileride bir veritabanı entegrasyonu yapılabilir.
+Bu nedenle sunucu yeniden başlatıldığında oluşturulan veya güncellenen görev verileri sıfırlanır. Mevcut proje kapsamında kalıcı bir veritabanı kullanılmamaktadır.
 
 ## 11. Test Süreci
 
@@ -163,21 +218,22 @@ API endpoint'leri Postman kullanılarak test edilmiştir.
 
 Gerçekleştirilen testler:
 
-- Tüm görevleri listeleme
-- Yeni görev oluşturma
-- ID üzerinden görev görüntüleme
-- Görev güncelleme
-- Görev silme
-- Eksik veya geçersiz görev verilerini test etme
-- Filtreleme işlemlerini test etme
-- Sayfalama işlemlerini test etme
+1. GET – Tüm görevleri listeleme
+2. POST – Yeni görev oluşturma
+3. GET – ID üzerinden görev görüntüleme
+4. PUT – Görev güncelleme
+5. DELETE – Görev silme
+6. POST – Eksik veya geçersiz verilerle validation testi
+7. GET – Filtreleme testi
+8. GET – Sayfalama testi
 
-Testlere ait ekran görüntüleri `screenshots/` klasöründe bulunmaktadır.
+Test sonuçlarına ait ekran görüntüleri projenin `screenshots/` klasöründe bulunmaktadır.
 
 ## 12. Gelecekte Yapılabilecek Geliştirmeler
 
 - Kalıcı veri saklama için veritabanı entegrasyonu
 - Kullanıcı kimlik doğrulama ve yetkilendirme
 - Daha kapsamlı veri doğrulama mekanizmaları
-- Gelişmiş görev raporlama özellikleri
+- Görev raporlama servisleri
+- Gelişmiş arama ve sıralama özellikleri
 - Görev yönetimi için kullanıcı arayüzü geliştirilmesi
