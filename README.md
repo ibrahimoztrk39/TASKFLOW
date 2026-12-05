@@ -16,19 +16,28 @@ Proje kapsamında görev verileri JavaScript dizisi (array) kullanılarak bellek
 - Görevleri durum, öncelik ve sorumlu kişiye göre filtreleme
 - Sayfalama (pagination)
 - Gelen görev verilerini doğrulama
-- Özel middleware kullanarak HTTP isteklerini kayıt altına alma
+- HTTP isteklerini özel middleware kullanarak kayıt altına alma
 
 ## 3. Kullanılan Teknolojiler
 
 - Node.js
 - Express.js
 - JavaScript
-- API testleri için PowerShell
+- Postman (API testleri)
 
 ## 4. Proje Dosya Yapısı
 
 ```text
 TASKFLOW/
+├── screenshots/
+│   ├── 01-GET-All-Tasks.png
+│   ├── 02-POST-Create-Task.png
+│   ├── 03-GET-Task-By-ID.png
+│   ├── 04-PUT-Update-Task.png
+│   ├── 05-DELETE-Task.png
+│   ├── 06-POST-Validation.png
+│   ├── 07-GET-Filtering.png
+│   └── 08-GET-Pagination.png
 ├── src/
 │   ├── controllers/
 │   │   └── taskController.js
@@ -39,16 +48,19 @@ TASKFLOW/
 │   │   └── validateTask.js
 │   └── data/
 │       └── tasks.js
+├── .gitignore
 ├── server.js
 ├── package.json
-└── README.md
+├── package-lock.json
+├── README.md
+└── Proje_Tanitim_Dokumani.docx
 ```
 
 ## 5. Kurulum ve Çalıştırma
 
-Öncelikle bilgisayarınızda Node.js kurulu olmalıdır.
+Bilgisayarınızda Node.js kurulu olmalıdır.
 
-Proje klasörünü açtıktan sonra terminal üzerinden gerekli bağımlılıkları yükleyin:
+Proje klasöründe terminali açarak gerekli bağımlılıkları yükleyin:
 
 ```bash
 npm install
@@ -62,9 +74,7 @@ node server.js
 
 API aşağıdaki adres üzerinden çalışır:
 
-```text
-http://localhost:3000
-```
+`http://localhost:3000`
 
 ## 6. API Endpoint'leri
 
@@ -93,17 +103,15 @@ Her görev aşağıdaki alanlardan oluşur:
 }
 ```
 
-Kullanılabilecek öncelik değerleri:
+**Öncelik değerleri:**
+- `low` – Düşük
+- `medium` – Orta
+- `high` – Yüksek
 
-- low (Düşük)
-- medium (Orta)
-- high (Yüksek)
-
-Kullanılabilecek görev durumları:
-
-- pending (Beklemede)
-- in_progress (Devam ediyor)
-- completed (Tamamlandı)
+**Görev durumları:**
+- `pending` – Beklemede
+- `in_progress` – Devam ediyor
+- `completed` – Tamamlandı
 
 ## 8. Filtreleme ve Sayfalama
 
@@ -111,35 +119,25 @@ Görevler URL parametreleri kullanılarak filtrelenebilir.
 
 **Duruma göre filtreleme:**
 
-```text
-GET /api/tasks?status=pending
-```
+`GET /api/tasks?status=pending`
 
 **Önceliğe göre filtreleme:**
 
-```text
-GET /api/tasks?priority=high
-```
+`GET /api/tasks?priority=high`
 
 **Sorumlu kişiye göre filtreleme:**
 
-```text
-GET /api/tasks?assignee=Ibrahim
-```
+`GET /api/tasks?assignee=Ibrahim`
 
 **Birden fazla filtreyi birlikte kullanma:**
 
-```text
-GET /api/tasks?status=pending&priority=high
-```
+`GET /api/tasks?status=pending&priority=high`
 
 **Sayfalama:**
 
-```text
-GET /api/tasks?page=1&limit=2
-```
+`GET /api/tasks?page=1&limit=2`
 
-Sayfalama yanıtı; toplam görev sayısını, mevcut sayfayı, toplam sayfa sayısını ve ilgili sayfadaki görevleri içerir.
+Sayfalama yanıtı toplam görev sayısını, mevcut sayfayı, toplam sayfa sayısını ve ilgili sayfadaki görevleri içerir.
 
 ## 9. Middleware Yapısı
 
@@ -149,7 +147,7 @@ Logger middleware, API'ye gelen HTTP isteklerinin metodunu, endpoint bilgisini v
 
 ### Validation Middleware
 
-Validation middleware, yeni görev oluşturulurken başlık (title), sorumlu kişi (assignee) ve öncelik (priority) alanlarının girilip girilmediğini kontrol eder.
+Validation middleware, yeni görev oluşturulurken `title`, `assignee` ve `priority` alanlarının girilip girilmediğini kontrol eder.
 
 Ayrıca öncelik değerinin geçerli olup olmadığını doğrular. Geçersiz isteklerde `400 Bad Request` yanıtı döndürülür.
 
@@ -161,7 +159,7 @@ Bu nedenle sunucu yeniden başlatıldığında oluşturulan veya güncellenen g�
 
 ## 11. Test Süreci
 
-API endpoint'leri PowerShell üzerinden HTTP istekleri gönderilerek test edilmiştir.
+API endpoint'leri Postman kullanılarak test edilmiştir.
 
 Gerçekleştirilen testler:
 
@@ -173,6 +171,8 @@ Gerçekleştirilen testler:
 - Eksik veya geçersiz görev verilerini test etme
 - Filtreleme işlemlerini test etme
 - Sayfalama işlemlerini test etme
+
+Testlere ait ekran görüntüleri `screenshots/` klasöründe bulunmaktadır.
 
 ## 12. Gelecekte Yapılabilecek Geliştirmeler
 
